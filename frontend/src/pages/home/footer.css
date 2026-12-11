@@ -1,0 +1,121 @@
+/* Chân trang FYFA: nền trời xanh nhạt và sân cỏ mờ, 4 cột có icon cam, quả bóng trong lưới bên phải,
+   dải xanh đậm lượn sóng ở dưới cùng có vệt cam, bản quyền, mạng xã hội và khẩu hiệu viết tay. */
+
+.fy-footer {
+  --navy: #0f2147;
+  --band: 4.75rem;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(3rem, 5vw, 4.25rem) var(--edge) 0;
+  background:
+    linear-gradient(90deg, rgb(250 251 253 / .97), rgb(247 250 253 / .93) 50%, rgb(236 244 252 / .82)),
+    linear-gradient(180deg, rgb(205 225 245 / .85), rgb(255 255 255 / 0) 60%),
+    url('../../assets/anh/san-gamuda.jpg') center 70% / cover no-repeat;
+  color: var(--ink);
+}
+
+/* Quả bóng trong lưới */
+.fy-footer-ball {
+  position: absolute; right: 0; bottom: calc(var(--band) - 1.25rem); z-index: -1;
+  width: auto; height: min(21rem, 92%); pointer-events: none;
+  -webkit-mask: radial-gradient(120% 95% at 100% 70%, #000 55%, transparent 80%); mask: radial-gradient(120% 95% at 100% 70%, #000 55%, transparent 80%);
+}
+
+.fy-footer-body {
+  display: grid; grid-template-columns: minmax(16rem, 1.3fr) auto auto minmax(14rem, auto);
+  gap: 2rem 0; margin-right: clamp(0rem, 14vw, 16rem); padding-bottom: 3.5rem;
+}
+
+/* Cột thương hiệu */
+.fy-footer-logo { display: inline-block; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #dfe3ea; }
+.fy-footer-logo .brand { font-size: 1.55rem; color: var(--navy); }
+.fy-footer-logo .brand small { color: var(--flame); font-style: italic; }
+.fy-footer-brand p { max-width: 22rem; margin-bottom: 1.25rem; color: #2a2f3a; font-size: 1.02rem; font-style: italic; line-height: 1.55; text-wrap: pretty; }
+.fy-footer-connect {
+  display: inline-flex; align-items: center; gap: .65rem; min-height: 2.9rem; padding: 0 1.15rem 0 .4rem;
+  border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1.5px #1877f2, 0 6px 16px rgb(24 119 242 / .12);
+  color: #1460c9; font-weight: 700; font-size: 1rem; transition: background-color .2s, color .2s, box-shadow .2s;
+}
+.fy-footer-fb { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: #1877f2; }
+.fy-footer-fb svg { width: 1.3rem; height: 1.3rem; }
+.fy-footer-connect > svg { width: 1.05rem; height: 1.05rem; }
+.fy-footer-connect:hover { background: #1877f2; color: #fff; box-shadow: 0 8px 20px rgb(24 119 242 / .35); }
+.fy-footer-connect:hover .fy-footer-fb { background: #fff; }
+.fy-footer-connect:hover .fy-footer-fb path { fill: #1877f2; }
+.fy-footer-brand .fy-tools { margin-top: 1rem; }
+
+/* Các cột có đường kẻ dọc */
+.fy-footer-col { padding: .25rem clamp(1.25rem, 2.6vw, 2.25rem); border-left: 1px solid #d9dee7; }
+.fy-footer h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; color: var(--navy); font: 700 1.2rem/1.2 'FYFA Noi Dung', system-ui, sans-serif; white-space: nowrap; }
+.fy-footer h3 svg { flex: none; width: 1.6rem; height: 1.6rem; color: var(--flame); }
+.fy-footer h3 svg.lucide-trophy, .fy-footer h3 svg.lucide-phone { fill: var(--flame); stroke: #e04606; }
+.fy-footer-col ul a, .fy-footer-col ul button {
+  display: flex; align-items: center; gap: .55rem; min-height: 2.15rem; color: #2a2f3a; font-size: 1rem; text-align: left; white-space: nowrap; transition: color .15s, transform .15s;
+}
+.fy-footer-col ul svg { flex: none; width: .95rem; height: .95rem; color: var(--flame); stroke-width: 2.6; }
+.fy-footer-col ul a:hover, .fy-footer-col ul button:hover { color: var(--flame); transform: translateX(3px); }
+
+/* Liên hệ */
+.fy-footer-contact { max-width: 19rem; }
+.fy-footer-hotline { display: block; margin-bottom: .6rem; color: var(--flame); font: var(--title); font-size: 2.05rem; white-space: nowrap; }
+.fy-footer-hotline:hover { color: var(--red); }
+.fy-footer-contact ul li { display: flex; gap: .65rem; margin: .35rem 0; color: #2a2f3a; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.fy-footer-contact ul li svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .05rem; color: var(--flame); stroke-width: 2.2; }
+.fy-footer-login { display: flex; gap: .65rem; margin-top: .9rem; padding-top: .9rem; border-top: 1px solid #d9dee7; }
+.fy-footer-login > svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .1rem; color: var(--flame); stroke-width: 2.2; }
+.fy-footer-login > span { display: grid; line-height: 1.35; }
+.fy-footer-login a:first-child { color: var(--ink); font-weight: 600; }
+.fy-footer-login a + a { color: #4a5060; font-size: .92rem; }
+.fy-footer-login a:hover { color: var(--flame); }
+
+/* Dải xanh đậm lượn sóng */
+.fy-copyright {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.25rem;
+  min-height: var(--band); margin: 0 calc(-1 * var(--edge)); padding: 1.1rem var(--edge);
+  background: var(--navy); color: #e9edf6; font-size: .98rem;
+}
+.fy-copyright::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(1.75rem, 3.4vw, 3rem); pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='o' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ff4a12'/%3E%3Cstop offset='.6' stop-color='%23ff7a1a'/%3E%3Cstop offset='1' stop-color='%23ff7a1a' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6C120 14 240 26 380 34c70 4 120 6 170 4C380 46 180 34 0 22z' fill='url(%23o)'/%3E%3Cpath d='M0 28C260 50 520 52 780 40 1020 29 1240 14 1440 6V60H0z' fill='%230f2147'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+}
+.fy-copyright > p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+.fy-copyright > p:first-child span { padding-left: 1rem; border-left: 1px solid rgb(255 255 255 / .45); font-style: italic; color: #c9d1e3; }
+.fy-socials { display: flex; gap: .85rem; padding-left: 2.25rem; border-left: 1px solid rgb(255 255 255 / .45); }
+.fy-socials a { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; transition: transform .15s, box-shadow .15s; }
+.fy-socials a:hover { transform: translateY(-2px); box-shadow: 0 0 0 3px rgb(255 255 255 / .25); }
+.fy-socials svg { width: 1.45rem; height: 1.45rem; }
+.fy-social-socialFacebook { background: #1877f2; }
+.fy-social-socialYoutube { background: #fff; }
+.fy-social-socialZalo { background: #fff; color: #0068ff; font: 800 .68rem/1 system-ui, sans-serif; box-shadow: inset 0 0 0 3px #0068ff; }
+.fy-social-socialTiktok { background: #000; }
+.fy-footer-slogan {
+  position: relative; margin-left: auto; padding-bottom: .3rem; color: #fff;
+  font: 400 clamp(1.35rem, 2vw, 1.8rem)/1.1 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive; font-style: italic; white-space: nowrap;
+}
+.fy-footer-slogan::after {
+  content: ''; position: absolute; right: 0; bottom: -.35rem; width: 72%; height: .55rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 10C60 4 130 2 198 3 140 6 70 9 2 10z' fill='%23ff5a1f'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+.fy-to-top { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgb(255 255 255 / .12); color: #fff; transition: background-color .15s; }
+.fy-to-top:hover { background: var(--flame); }
+.fy-to-top svg { width: 1.15rem; height: 1.15rem; }
+
+@media (max-width: 1280px) {
+  .fy-footer-body { grid-template-columns: 1fr 1fr 1fr; margin-right: 0; }
+  .fy-footer-brand { grid-column: 1 / -1; }
+  .fy-footer-col:nth-child(2) { border-left: 0; padding-left: 0; }
+  .fy-footer-ball { opacity: .35; }
+}
+@media (max-width: 760px) {
+  .fy-footer { padding-top: 2.5rem; }
+  .fy-footer-body { grid-template-columns: 1fr 1fr; gap: 1.75rem 0; padding-bottom: 3rem; }
+  .fy-footer-logo .brand { font-size: 1.3rem; }
+  .fy-footer-col ul a, .fy-footer-col ul button { white-space: normal; }
+  .fy-footer-contact { grid-column: 1 / -1; max-width: none; border-left: 0; padding-left: 0; }
+  .fy-footer-ball { height: 12rem; opacity: .25; }
+  .fy-copyright { flex-direction: column; align-items: flex-start; gap: .9rem; padding-block: 1.25rem; }
+  .fy-socials { padding-left: 0; border-left: 0; }
+  .fy-copyright > p:first-child span { padding-left: 0; border-left: 0; }
+  .fy-footer-slogan { margin-left: 0; }
+  .fy-to-top { position: absolute; right: var(--edge); top: 1.1rem; }
+}

@@ -1,0 +1,126 @@
+{
+  "source": "Poster tuyển sinh FYFA (giờ tập) và bài giới thiệu của CLB (địa chỉ, link bản đồ): 6 cơ sở, tập thứ 7 và chủ nhật hằng tuần",
+  "facilities": [
+    {
+      "displayOrder": 1,
+      "name": "Thành Công",
+      "address": "926 Kim Giang, Thanh Liệt, Hà Nội",
+      "mapUrl": "https://share.google/jS3HmlJZwP2qnHb0V"
+    },
+    {
+      "displayOrder": 2,
+      "name": "Gamuda Khuyến Lương",
+      "address": "Ngõ 587 Tam Trinh, Hoàng Mai, Hà Nội",
+      "mapUrl": "https://share.google/KtLmFbD2wPd8yMAo3"
+    },
+    {
+      "displayOrder": 3,
+      "name": "Đầm Hồng 1",
+      "address": "Ngõ 93 Hoàng Văn Thái, Khương Đình, Thanh Xuân, Hà Nội",
+      "mapUrl": "https://share.google/Dka4pUrevU3XIJROi"
+    },
+    {
+      "displayOrder": 4,
+      "name": "Ven Đê 2",
+      "address": "302 Phú Viên, Bồ Đề, Hà Nội"
+    },
+    {
+      "displayOrder": 5,
+      "name": "MH Vĩnh Quỳnh",
+      "address": "Khu Bãi Đá, xã Vĩnh Quỳnh, Thanh Trì, Hà Nội",
+      "mapUrl": "https://maps.app.goo.gl/fr8NRfEWpN48f1VX7"
+    },
+    {
+      "displayOrder": 6,
+      "name": "Nguyên Dương",
+      "address": "66 phố Cương Kiên, Đại Mỗ, Hà Nội",
+      "mapUrl": "https://maps.app.goo.gl/WucHxyL8WGe4PPr8A"
+    }
+  ],
+  "shifts": [
+    {
+      "facility": "Thành Công",
+      "day": "SATURDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "Thành Công",
+      "day": "SUNDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "Gamuda Khuyến Lương",
+      "day": "SATURDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "Gamuda Khuyến Lương",
+      "day": "SUNDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "Đầm Hồng 1",
+      "day": "SATURDAY",
+      "start": "16:15",
+      "end": "17:45",
+      "coaches": []
+    },
+    {
+      "facility": "Đầm Hồng 1",
+      "day": "SUNDAY",
+      "start": "16:15",
+      "end": "17:45",
+      "coaches": []
+    },
+    {
+      "facility": "Ven Đê 2",
+      "day": "SATURDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "Ven Đê 2",
+      "day": "SUNDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "MH Vĩnh Quỳnh",
+      "day": "SATURDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "MH Vĩnh Quỳnh",
+      "day": "SUNDAY",
+      "start": "16:30",
+      "end": "18:00",
+      "coaches": []
+    },
+    {
+      "facility": "Nguyên Dương",
+      "day": "SATURDAY",
+      "start": "16:15",
+      "end": "17:45",
+      "coaches": []
+    },
+    {
+      "facility": "Nguyên Dương",
+      "day": "SUNDAY",
+      "start": "16:15",
+      "end": "17:45",
+      "coaches": []
+    }
+  ]
+}

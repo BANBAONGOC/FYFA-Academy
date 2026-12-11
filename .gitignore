@@ -1,0 +1,15 @@
+# Mật khẩu kết nối database và khóa đăng nhập: tuyệt đối không đưa lên Git
+backend/.env
+
+# Thư viện và file sinh ra khi chạy, máy khác tự tạo lại được
+node_modules/
+dist/
+target/
+*.log
+
+# Cài đặt riêng của máy
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

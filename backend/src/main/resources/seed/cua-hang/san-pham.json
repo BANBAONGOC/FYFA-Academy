@@ -1,0 +1,287 @@
+{
+  "_ghi_chu": "Sản phẩm mẫu của Cửa hàng. Chỉ nạp khi cửa hàng CHƯA có sản phẩm nào (ShopSeeder). Ảnh nằm cùng thư mục.",
+  "products": [
+    {
+      "name": "Áo đấu FYFA 2026 – Sân nhà",
+      "category": "JERSEY",
+      "price": 250000,
+      "salePrice": 219000,
+      "featured": true,
+      "description": "Áo thi đấu chính thức màu đỏ lửa của FYFA.\nVải thun lạnh thoáng khí, thấm hút mồ hôi, co giãn 4 chiều.\nIn logo và số áo bền màu. Giặt máy chế độ nhẹ, không dùng chất tẩy.",
+      "images": [
+        "ao-do-truoc.jpg",
+        "ao-do-sau.jpg"
+      ],
+      "variants": {
+        "4": 6,
+        "6": 10,
+        "8": 12,
+        "10": 12,
+        "12": 8,
+        "14": 5
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Áo đấu FYFA 2026 – Sân khách",
+      "category": "JERSEY",
+      "price": 250000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Áo thi đấu màu trắng, dùng cho các trận sân khách và giải giao hữu.\nVải thun lạnh thoáng khí, nhẹ và nhanh khô.",
+      "images": [
+        "ao-trang-truoc.jpg",
+        "ao-trang-sau.jpg"
+      ],
+      "variants": {
+        "4": 4,
+        "6": 8,
+        "8": 10,
+        "10": 8,
+        "12": 6,
+        "14": 4
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Áo thủ môn FYFA dài tay",
+      "category": "JERSEY",
+      "price": 280000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Áo thủ môn dài tay màu vàng, có đệm mỏng ở khuỷu tay giúp các con tự tin đổ người bắt bóng.",
+      "images": [
+        "ao-thu-mon.jpg",
+        "ao-thu-mon-sau.jpg"
+      ],
+      "variants": {
+        "6": 3,
+        "8": 4,
+        "10": 4,
+        "12": 3,
+        "14": 2
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Bộ đồng phục tập luyện (áo + quần)",
+      "category": "UNIFORM",
+      "price": 320000,
+      "salePrice": 290000,
+      "featured": true,
+      "description": "Bộ đồ tập hằng tuần gồm áo cam và quần đen.\nBắt buộc mặc trong các buổi tập tại trung tâm từ tháng thứ hai.",
+      "images": [
+        "bo-tap.jpg"
+      ],
+      "variants": {
+        "4": 5,
+        "6": 10,
+        "8": 15,
+        "10": 15,
+        "12": 10,
+        "14": 6
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Quần short thi đấu FYFA",
+      "category": "UNIFORM",
+      "price": 120000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Quần short đen có viền lửa hai bên, lưng chun mềm và dây rút.",
+      "images": [
+        "quan-den.jpg"
+      ],
+      "variants": {
+        "4": 6,
+        "6": 8,
+        "8": 10,
+        "10": 10,
+        "12": 6,
+        "14": 4
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Áo khoác gió FYFA",
+      "category": "UNIFORM",
+      "price": 390000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Áo khoác gió chống nước nhẹ, khóa kéo toàn thân, giữ ấm cho các con những buổi tập sáng sớm mùa đông.",
+      "images": [
+        "ao-khoac.jpg"
+      ],
+      "variants": {
+        "6": 4,
+        "8": 6,
+        "10": 6,
+        "12": 4,
+        "14": 3
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Tất bóng đá cao cổ FYFA",
+      "category": "ACCESSORY",
+      "price": 50000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Tất cao cổ màu đỏ đồng bộ áo đấu, sợi cotton pha co giãn, ôm vừa ống đồng.\nSize S cho chân 28–33, size M cho chân 34–38.",
+      "images": [
+        "tat-do.jpg"
+      ],
+      "variants": {
+        "S (28–33)": 30,
+        "M (34–38)": 25
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Tất chống trượt",
+      "category": "ACCESSORY",
+      "price": 70000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Tất ngắn có hạt cao su ở lòng bàn chân, giúp bám giày và hạn chế trượt chân khi đổi hướng.",
+      "images": [
+        "tat-chong-truot.jpg"
+      ],
+      "variants": {
+        "S (28–33)": 20,
+        "M (34–38)": 20
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Giày cỏ nhân tạo trẻ em – Đen cam",
+      "category": "SHOES",
+      "price": 450000,
+      "salePrice": 389000,
+      "featured": true,
+      "description": "Giày đinh TF dành cho sân cỏ nhân tạo, đế cao su bám tốt, mũi giày mềm dễ chạm bóng.\nChọn giày dài hơn bàn chân con khoảng 0,5–1 cm.",
+      "images": [
+        "giay-den.jpg"
+      ],
+      "variants": {
+        "28": 2,
+        "29": 3,
+        "30": 4,
+        "31": 4,
+        "32": 4,
+        "33": 3,
+        "34": 3,
+        "35": 2,
+        "36": 2
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13"
+      ]
+    },
+    {
+      "name": "Giày cỏ nhân tạo – Trắng đỏ",
+      "category": "SHOES",
+      "price": 520000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Giày đinh TF cổ thấp màu trắng đỏ, đệm gót êm, phù hợp các con từ 10 tuổi.",
+      "images": [
+        "giay-trang.jpg"
+      ],
+      "variants": {
+        "33": 2,
+        "34": 3,
+        "35": 3,
+        "36": 3,
+        "37": 2,
+        "38": 2,
+        "39": 1,
+        "40": 1
+      },
+      "ageGroups": [
+        "U13",
+        "U15"
+      ]
+    },
+    {
+      "name": "Bóng đá FYFA số 4",
+      "category": "BALL",
+      "price": 220000,
+      "salePrice": 0,
+      "featured": false,
+      "description": "Bóng số 4 dùng cho trẻ 8–12 tuổi, da PU khâu máy, giữ hơi tốt. Giao kèm kim bơm.",
+      "images": [
+        "bong-so-4.jpg"
+      ],
+      "variants": {
+        "": 25
+      },
+      "ageGroups": [
+        "U7",
+        "U10",
+        "U13"
+      ]
+    },
+    {
+      "name": "Bóng đá FYFA số 5 – Phiên bản lửa",
+      "category": "BALL",
+      "price": 280000,
+      "salePrice": 249000,
+      "featured": false,
+      "description": "Bóng số 5 tiêu chuẩn thi đấu cho các con từ 12 tuổi, phối màu đỏ lửa của FYFA.",
+      "images": [
+        "bong-so-5.jpg"
+      ],
+      "variants": {
+        "": 15
+      },
+      "ageGroups": [
+        "U13",
+        "U15"
+      ]
+    }
+  ]
+}

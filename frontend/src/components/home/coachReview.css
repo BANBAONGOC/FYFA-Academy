@@ -1,0 +1,80 @@
+/* Mục đánh giá HLV trên trang chủ: thẻ HLV bên trái đổi theo form bên phải. Mọi class bắt đầu bằng cr-. */
+.cr { padding: var(--gap) var(--edge); background: var(--peach); }
+.cr-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem); }
+.cr-head > div > p:last-child { margin-top: .35rem; color: var(--muted); }
+.cr-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); border-radius: 1.4rem; background: #fff; box-shadow: var(--float); }
+
+/* Thẻ HLV */
+.cr-card { display: flex; flex-direction: column; align-items: center; padding: 2rem 1.75rem 1.75rem; border-radius: 1.4rem 0 0 1.4rem; background: linear-gradient(160deg, #f2561d, #d62d05 75%); color: #fff; text-align: center; }
+.cr-card > div { margin-top: auto; animation: fy-in .35s; }
+.cr-card .fy-avatar { width: 10rem; height: 10rem; margin: 0 auto 1.25rem; border: 5px solid #fff; box-shadow: 0 12px 30px rgb(110 25 0 / .35); font: var(--title); font-size: 3.5rem; }
+.cr-card .fy-avatar.is-empty { border-style: dashed; background: rgb(255 255 255 / .16); box-shadow: none; color: #fff; }
+.cr-card .fy-avatar svg { width: 46%; height: 46%; }
+.cr-card strong { display: block; font: var(--title); font-size: 2rem; text-wrap: balance; }
+.cr-card > div p { margin-top: .25rem; text-wrap: balance; }
+.cr-card-stars { display: flex; gap: .25rem; margin: 1.4rem 0 .4rem; }
+.cr-card-stars svg { width: 1.9rem; height: 1.9rem; color: rgb(255 255 255 / .6); }
+.cr-card-stars .is-on { color: var(--gold); fill: currentColor; }
+.cr-card > .cr-private { display: flex; gap: .6rem; width: 100%; margin-top: auto; padding: 1.1rem 0 0; border-top: 1px solid rgb(255 255 255 / .35); line-height: 1.45; text-align: left; }
+.cr-card > b { margin-bottom: 1.75rem; }
+.cr-private svg { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .2rem; }
+
+/* Form */
+.cr-form { display: grid; align-content: start; gap: 1.6rem; min-width: 0; padding: clamp(1.4rem, 3.2vw, 2.75rem); }
+.cr-form > * { min-width: 0; }
+.cr-form > .fy-btn { justify-self: start; }
+.cr-form .fy-btn:disabled { opacity: .55; cursor: default; filter: none; }
+.cr legend, .cr-field > span { display: block; margin-bottom: .6rem; padding: 0; font-size: 1.15rem; font-weight: 700; }
+.cr fieldset { margin: 0; padding: 0; }
+.cr fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+.cr-pills { display: flex; flex-wrap: wrap; gap: .55rem; }
+.cr-pills label { position: relative; display: flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 1.1rem 0 .9rem; border: 1px solid #d9d0cc; border-radius: 99px; font-weight: 600; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.cr-pills svg { width: 1.05rem; height: 1.05rem; color: var(--red); }
+.cr-pills label:hover, .cr-coaches label:hover { border-color: var(--red); }
+.cr-pills label:has(:checked) { border-color: var(--red); background: var(--red); color: #fff; }
+.cr-pills label:has(:checked) svg { color: #fff; }
+.cr-hint { padding: .95rem 1.1rem; border: 1px dashed #d9c3b8; border-radius: 14px; color: var(--muted); }
+.cr-hint a { color: var(--red); font-weight: 700; white-space: nowrap; }
+.cr-coaches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .65rem; }
+.cr-coaches label { position: relative; display: flex; align-items: center; gap: .85rem; padding: .65rem .9rem .65rem .7rem; border: 1px solid #d9d0cc; border-radius: 14px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: border-color .15s; }
+.cr-coaches .fy-avatar { width: 3.4rem; height: 3.4rem; font-size: 1.1rem; }
+.cr-coaches small { display: block; color: var(--muted); font-size: 1rem; font-weight: 400; }
+.cr-coaches label:has(:checked) { border-color: var(--red); background: var(--peach); box-shadow: inset 0 0 0 1px var(--red); }
+.cr-stars { display: flex; flex-wrap: wrap; align-items: center; margin-left: -.3rem; }
+.cr-stars label { position: relative; padding: .2rem .3rem; color: #cfc8c5; cursor: pointer; transition: color .1s; }
+.cr-stars svg { width: 2.6rem; height: 2.6rem; }
+.cr-stars .is-on { color: #f2a900; }
+.cr-stars .is-on svg { fill: currentColor; }
+.cr-stars:hover label:has(~ label:hover), .cr-stars label:hover { color: #f2a900; }
+.cr-stars b { min-height: 1.6rem; margin-left: .75rem; }
+.cr-field input, .cr-field textarea { display: block; width: 100%; min-height: 3.1rem; padding: .65rem 1rem; border: 1px solid #d9d0cc; border-radius: 12px; background-color: #fff; color: var(--ink); font: inherit; outline: none; }
+.cr-field input:focus, .cr-field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgb(214 45 5 / .16); }
+.cr-hints { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.cr-hints button { min-height: 2.5rem; padding: 0 .95rem; border-radius: 99px; background: var(--peach); color: #a82203; font-weight: 600; }
+.cr-hints button:hover:enabled { background: #ffdfd0; }
+.cr-hints button:disabled { opacity: .5; cursor: default; }
+.cr-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1rem; }
+.cr label:has(:focus-visible:is([type='radio'])) { outline: 3px solid var(--red); outline-offset: 2px; }
+.cr-error { padding: .7rem 1rem; border-radius: 12px; background: #fdecec; color: #8f0d17; font-weight: 600; }
+.cr-done { align-content: center; justify-items: center; gap: .6rem; padding-block: 3.5rem; text-align: center; }
+.cr-done > svg { width: 4rem; height: 4rem; color: #16803c; }
+.cr-done h3 { font-size: 1.5rem; }
+.cr-done > p { max-width: 32rem; color: var(--muted); }
+.cr-form.cr-done > .fy-btn { justify-self: center; margin-top: .75rem; }
+
+@media (max-width: 900px) {
+  .cr-body { grid-template-columns: minmax(0, 1fr); }
+  .cr-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .3rem 1.1rem; padding: 1.25rem; border-radius: 1.4rem 1.4rem 0 0; text-align: left; }
+  .cr-card > div { display: contents; }
+  .cr-card .fy-avatar { grid-row: 1 / 5; width: 6rem; height: 6rem; margin: 0; border-width: 4px; font-size: 2.2rem; }
+  .cr-card strong { font-size: 1.6rem; }
+  .cr-card > div p, .cr-card-stars { margin: 0; }
+  .cr-card-stars svg { width: 1.5rem; height: 1.5rem; }
+  .cr-card > b { margin: 0; }
+  .cr-card > .cr-private { grid-column: 1 / -1; margin-top: .6rem; padding-top: .9rem; }
+}
+@media (max-width: 520px) {
+  .cr-pair { grid-template-columns: minmax(0, 1fr); }
+  .cr-stars b { flex-basis: 100%; margin-left: .3rem; }
+  .cr-form > .fy-btn { justify-self: stretch; }
+}

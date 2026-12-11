@@ -1,0 +1,40 @@
+/* Mảng ảnh trên trang chủ và thư viện ảnh, video. Mọi class bắt đầu bằng ga-. */
+.ga-tile { position: relative; min-width: 0; }
+.ga-tile > button:first-child { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: var(--card); background: var(--line); }
+.ga-tile img { width: 100%; height: 100%; object-fit: cover; }
+.fy .ga-tile > button:first-child:focus-visible { outline-offset: -6px; }
+.ga-blank { display: grid; place-items: start; width: 100%; height: 100%; padding: .8rem 1rem; background: var(--peach); color: var(--ink); font-weight: 700; }
+.ga-caption { position: absolute; inset: auto 0 0; overflow: hidden; padding: 2.5rem 1rem .7rem; background: linear-gradient(transparent, rgb(40 20 12 / .6)); color: #fff; font-size: 1rem; line-height: 1.35; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.ga-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--red); color: #fff; transform: translate(-50%, -50%); }
+.ga-play svg { width: 1.5rem; height: 1.5rem; margin-left: .2rem; fill: currentColor; }
+
+.ga-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.ga-wall .ga-tile { aspect-ratio: 4 / 3; }
+.ga-wall.is-5 .ga-tile:first-child { grid-area: span 2 / span 2; aspect-ratio: auto; }
+.ga-wall.is-1 { grid-template-columns: minmax(0, 48rem); }
+.ga-wall.is-2 { grid-template-columns: 1fr 1fr; }
+.ga-wall.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.ga-head { padding: 1.5rem 4.5rem 1.1rem 1.75rem; border-bottom: 1px solid var(--line); }
+.ga-head h2 { font-size: 2.2rem; }
+.ga-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .75rem; }
+.ga-tools .fy-days { margin-right: auto; }
+.ga-tools .he-btn:disabled { opacity: .75; }
+.ga-status { order: 1; flex-basis: 100%; font-weight: 600; }
+.ga-status.is-error { color: #a11b10; }
+.ga-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.75rem 1.75rem; }
+.ga-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
+.ga-grid .ga-tile { aspect-ratio: 4 / 3; }
+.ga-end, .ga-empty { padding: 2rem 0; color: var(--muted); text-align: center; }
+
+@media (max-width: 760px) {
+  .ga-wall.is-5, .ga-wall.is-3 { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .ga-wall.is-5 .ga-tile:first-child, .ga-wall.is-3 .ga-tile:first-child { grid-area: span 1 / span 2; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) {
+  .ga-head { padding: 1.1rem 3.75rem .8rem 1.1rem; }
+  .ga-tools { margin-right: -2.6rem; }
+  .ga-scroll { padding: .6rem; }
+  .ga-grid { grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .ga-caption { padding: 2rem .7rem .5rem; font-size: .9rem; }
+}

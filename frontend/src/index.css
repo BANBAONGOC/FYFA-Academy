@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: 'FYFA Tieu De'; src: url('./assets/phong-chu/fyfa-tieu-de.woff') format('woff'); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'FYFA Tieu De'; src: url('./assets/phong-chu/fyfa-tieu-de-dung.woff') format('woff'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FYFA Noi Dung'; src: url('./assets/phong-chu/fyfa-noi-dung.woff') format('woff'); font-weight: 400 700; font-display: swap; }
+
+body { font-family: 'FYFA Noi Dung', system-ui, sans-serif; }
+
+/* Logo ngang (components/common/Brand.jsx) */
+.brand { display: inline-flex; align-items: center; gap: .35em; font-size: 1rem; line-height: 1; }
+.brand > img { width: auto; height: 3.1em; }
+.brand > span { display: grid; gap: .32em; }
+.brand svg { display: block; width: auto; height: 1.5em; }
+.brand small { font-size: .62em; font-weight: 600; white-space: nowrap; }
+
+/* Trang quản lý và trang phụ huynh */
+.app h1 { font: 900 2.1rem/1.15 'FYFA Tieu De', 'Arial Narrow', sans-serif; }

@@ -1,0 +1,451 @@
+/* Trang chủ FYFA. Mọi class bắt đầu bằng fy-.
+   Nền trắng và hồng cam nhạt, kẻ ô mảnh, khung trắng nổi, màu cam lửa; tiêu đề chữ hẹp, đậm, đứng. */
+.fy {
+  --red: #d62d05;
+  --red-deep: #a82203;
+  --flame: #ff4a12;
+  --gold: #ffc233;
+  --fire: linear-gradient(100deg, #d62d05, #ec3c06);
+  --ink: #111216;
+  --peach: #fff3ec;
+  --float: 0 14px 34px rgb(120 52 20 / .13);
+  --grid: linear-gradient(rgb(160 70 30 / .08) 1px, transparent 1px) 0 2.25rem / 100% 23rem, linear-gradient(90deg, rgb(160 70 30 / .08) 1px, transparent 1px) 4.5rem 0 / 18rem 100%;
+  --mist: #f3f3f3;
+  --line: #e1dfde;
+  --muted: #635c5a;
+  --round: 10px;
+  --card: 16px;
+  --title: 900 1em/1.15 'FYFA Tieu De', 'Arial Narrow', sans-serif;
+  --edge: max(1.25rem, calc((100vw - 82rem) / 2));
+  --gap: clamp(3.5rem, 7.5vw, 6.75rem);
+  --head: 4.75rem;
+  --top: 4.75rem;
+  color: var(--ink);
+  background: #fff;
+  font: 400 1.125rem/1.6 'FYFA Noi Dung', system-ui, sans-serif;
+}
+.fy { display: flow-root; }
+.fy.is-admin { --top: 8rem; }
+html:has(.fy) { scroll-behavior: smooth; }
+.fy section[id] { scroll-margin-top: calc(var(--top) + 1.5rem - var(--gap)); }
+.fy h1, .fy h2 { font: var(--title); text-transform: uppercase; text-wrap: balance; }
+.fy h2 { font-size: clamp(2.2rem, 4.3vw, 3.5rem); line-height: 1.16; }
+.fy h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
+.fy :focus-visible:not(input, select, textarea) { outline: 3px solid var(--red); outline-offset: 3px; }
+.fy-muted { color: var(--muted); }
+.fy-code { color: var(--red); font-weight: 700; }
+.fy-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.fy-tools:empty { display: none; }
+.fy-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.fy-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+.fy-link svg { width: 1.1rem; height: 1.1rem; }
+
+/* Nút */
+.fy-btn { display: inline-flex; justify-content: center; padding: 0 1.5rem; border-radius: var(--round); background: var(--red) var(--fire); color: #fff; font-weight: 700; transition: filter .15s, background-color .15s, color .15s; }
+.fy-btn > span { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; }
+.fy-btn svg { flex: none; width: 1.15rem; height: 1.15rem; }
+.fy-btn:hover { filter: brightness(.88); }
+.fy-btn-ink, .fy-btn-line, .fy-btn-dark { background: var(--red) var(--fire); }
+.fy-btn-ink:hover, .fy-btn-dark:hover { filter: brightness(.88); }
+.fy-btn-white { background: #fff; color: var(--red); }
+.fy-btn-white:hover { background: var(--red); color: #fff; filter: none; }
+.fy-btn-glass { background: #fff; box-shadow: inset 0 0 0 1px #d9c9c1; color: var(--ink); }
+.fy-btn-glass:hover { box-shadow: inset 0 0 0 2px var(--red); color: var(--red); filter: none; }
+
+/* Đầu trang */
+.fy-header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; height: var(--head); padding: 0 var(--edge); border-bottom: 1px solid #f3e7e0; background: #fff; }
+.is-admin .fy-header { top: 3.25rem; }
+.fy-logo { flex: none; }
+.fy-logo .brand { font-size: 1rem; }
+.fy-logo small { color: var(--red); }
+.fy-header nav { display: flex; gap: .1rem; margin: 0 auto; }
+.fy-header nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; font-size: 1.03rem; font-weight: 500; white-space: nowrap; }
+.fy-header a:not(.fy-btn, .fy-logo):hover { color: var(--red); }
+.fy-header nav .fy-nav-more { display: none; }
+.fy-header-phone, .fy-header-account { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: 1.03rem; font-weight: 500; white-space: nowrap; }
+.fy-header-phone svg { width: 1.15rem; height: 1.15rem; }
+.fy-header-phone svg { color: var(--red); }
+.fy-header-join { padding: 0 1.1rem; box-shadow: 0 4px 18px rgb(236 60 6 / .35); }
+.fy-header-join > span { min-height: 2.9rem; white-space: nowrap; }
+.fy-menu { display: none; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.6rem; }
+
+/* Mở đầu: chữ bên trái trên nền kem, ảnh tràn mép phải mờ dần về phía chữ, thanh thông tin đè lên chân ảnh */
+.fy-hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: clamp(37rem, calc(100svh - var(--head)), 56rem); padding: 0 var(--edge) 1.75rem; overflow: hidden; background: linear-gradient(100deg, #fff6ea, #fffdfb 45%, #fff8f2); }
+.is-admin .fy-hero { min-height: clamp(37rem, calc(100svh - var(--head) - 3.25rem), 56rem); }
+.fy-covers { position: absolute; inset: 0; overflow: hidden; background: var(--peach); }
+.fy-covers.is-many { cursor: grab; touch-action: pan-y; }
+.fy-covers.is-many:active { cursor: grabbing; }
+.fy-covers img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.fy-hero .fy-covers { inset: 0 0 5.5rem calc(var(--edge) + 27rem); background: none; -webkit-mask: linear-gradient(90deg, transparent, rgb(0 0 0 / .22) 9rem, #000 19rem); mask: linear-gradient(90deg, transparent, rgb(0 0 0 / .22) 9rem, #000 19rem); }
+.fy-dots { position: absolute; right: 1rem; bottom: .75rem; z-index: 1; display: flex; }
+.fy-hero .fy-dots { right: var(--edge); bottom: 3rem; }
+.fy-dots button { display: grid; place-items: center; width: 2.75rem; height: 2rem; }
+.fy-dots button::before { content: ''; width: 2.25rem; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .65); box-shadow: 0 0 5px rgb(0 0 0 / .35); }
+.fy-dots button[aria-current]::before { background: var(--flame); }
+.fy-hero-text { position: relative; align-self: center; width: fit-content; padding: 2rem 0; pointer-events: none; }
+.fy-hero-text a, .fy-hero-text button { pointer-events: auto; }
+.fy-badge { display: flex; align-items: center; gap: .5rem; width: fit-content; padding: .3rem .95rem .3rem .75rem; border-radius: 99px; background: #ffe4d8; color: #b92704; font-size: .95rem; font-weight: 600; text-transform: uppercase; }
+.fy-badge svg { width: 1.1rem; height: 1.1rem; color: #ffb02e; fill: var(--flame); }
+.fy h1 { margin: 1.1rem 0 .9rem; font-size: clamp(2.6rem, 4.1vw, 4.1rem); line-height: 1.14; }
+.fy h1 span { display: block; }
+.fy h1 span + span { color: #ec3c06; }
+.fy-hero-text > p:not(.fy-badge) { max-width: 31rem; margin-bottom: 1.9rem; color: #453d3a; font-size: 1.2rem; }
+.fy-hero-text .fy-btn:not(.fy-btn-glass) { box-shadow: 0 8px 22px rgb(236 60 6 / .3); }
+.fy-hero-text .fy-tools + .fy-tools { margin-top: 1rem; }
+
+.fy-strip { position: relative; border: 1px solid #f0e2da; border-radius: 1rem; background: rgb(255 255 255 / .95); box-shadow: var(--float); color: var(--muted); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.fy-strip ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 1.3rem 0; }
+.fy-strip li { padding: 0 .75rem; text-align: center; line-height: 1.4; }
+.fy-strip li + li { border-left: 1px solid var(--line); }
+.fy-strip strong { display: block; color: var(--ink); font: var(--title); font-size: clamp(1.55rem, 2.2vw, 2.1rem); text-transform: uppercase; white-space: nowrap; }
+.fy-strip a { display: block; }
+.fy-strip a strong { color: #ec3c06; }
+.fy-strip a:hover { color: var(--ink); }
+.fy-strip .he-corner { top: -1.1rem; }
+
+/* Về FYFA: ba ảnh cao dần như bậc bục nhận giải */
+.fy-about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding: var(--gap) var(--edge); background: #fff; }
+.fy-about-text { padding-bottom: .5rem; }
+.fy .fy-about h2 { font-size: clamp(2.4rem, 4.5vw, 4.1rem); }
+.fy-about-text > p:not(.fy-board-label) { margin: 1rem 0 1.75rem; color: var(--muted); text-wrap: pretty; }
+.fy-about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 1.1rem; height: clamp(27rem, 40vw, 36rem); }
+.fy-about-steps li { position: relative; height: 100%; overflow: hidden; border-radius: 1.1rem; box-shadow: var(--float); }
+.fy-about-steps li:nth-child(1) { height: 62%; }
+.fy-about-steps li:nth-child(2) { height: 80%; }
+.fy-about-steps img { width: 100%; height: 100%; object-fit: cover; }
+.fy-about-steps strong { position: absolute; inset: auto 0 0; padding: 4rem 1.1rem 1rem; background: linear-gradient(transparent, rgb(40 20 12 / .74)); color: #fff; font: var(--title); font-size: clamp(1.3rem, 1.9vw, 1.75rem); text-wrap: balance; }
+
+/* Lớp học: chữ nằm trên ảnh */
+.fy-classes { padding: var(--gap) var(--edge); }
+.fy-upcoming + .fy-classes { padding-top: 0; }
+.fy-classes > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; }
+.fy-classes > ul > li { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--card); background: #fff; box-shadow: var(--float); }
+.fy-classes li > button:first-child { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; }
+.fy-classes li img { width: 100%; height: 18rem; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.fy-classes li > button:hover img { transform: scale(1.04); }
+.fy-classes li > button > span { position: relative; display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; padding: 0 1.6rem 1.6rem; background: #fff; color: var(--muted); }
+.fy-classes .fy-code { margin-top: -1rem; padding: .15rem .9rem; border-radius: 99px; background: var(--gold); color: var(--ink); }
+.fy-classes .is-featured .fy-code { background: var(--red); color: #fff; }
+.fy-classes strong { margin: .8rem 0 .25rem; color: var(--ink); font: var(--title); font-size: 2rem; }
+.fy .fy-classes button:focus-visible { outline-offset: -6px; }
+.fy-ages { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem 2.5rem; margin-top: 1.5rem; padding: 1.25rem 1.6rem; border-radius: var(--card); background: var(--mist); }
+.fy-ages > p:first-child { display: flex; align-items: center; gap: .6rem; text-wrap: balance; }
+.fy-ages strong { display: block; }
+.fy .fy-ages > div { background: #fff; }
+
+/* Nhóm nút chọn: ngày tập, nhóm tuổi, lọc ảnh */
+.fy-days, .fy-ages > div { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border-radius: calc(var(--round) + .25rem); background: var(--mist); }
+.fy-days button, .fy-ages > div button { min-height: 2.75rem; padding: 0 1.1rem; border-radius: var(--round); font-weight: 600; transition: background-color .15s; }
+.fy-ages > div button { font: var(--title); font-size: 1.35rem; }
+.fy-days button:hover, .fy-ages > div button:hover { background: var(--line); }
+.fy-days button[aria-pressed='true'], .fy-ages > div button[aria-pressed='true'] { background: var(--red); color: #fff; }
+
+/* Sân tập: hàng thẻ ảnh trượt ngang trên nền trắng kẻ ô */
+.fy-board-label { display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; font-size: .95rem; font-weight: 700; text-transform: uppercase; }
+.fy-board-label::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: #4f9a3a; }
+.fy-search { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #d4d5d9; border-radius: 99px; background: #fff; }
+.fy-search:focus-within { border-color: var(--red); box-shadow: 0 0 0 3px rgb(214 45 5 / .16); }
+.fy-search svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--muted); }
+.fy-search input { width: 11rem; min-width: 0; background: none; font: inherit; outline: none; }
+.fy-search input::placeholder { color: #6d6f77; }
+@keyframes fy-in { from { opacity: 0; } }
+.fy-note { padding: 1.5rem 0; border-top: 1px solid #cfc7c8; }
+.fy-note button { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+
+/* Thông báo và các bước buổi đầu: tiêu đề bên trái, danh sách bên phải */
+.fy-upcoming, .fy-steps { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding: var(--gap) var(--edge); }
+.fy-steps { background: var(--mist); }
+.fy-upcoming .fy-tools, .fy-steps .fy-tools { margin-top: 1rem; }
+.fy-steps .fy-head { display: block; margin: 0; }
+.fy-steps h2 { max-width: 6.6em; text-wrap: wrap; }
+.fy-upcoming ol > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: start; gap: 1.75rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.fy-upcoming ol > li:last-child { border-bottom: 1px solid var(--line); }
+.fy-upcoming time { color: var(--muted); }
+.fy-upcoming time b { display: block; color: var(--red); font: var(--title); font-size: 2.6rem; }
+.fy-upcoming ul { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; margin-top: .25rem; color: var(--muted); }
+.fy-upcoming ul li { display: flex; align-items: center; gap: .4rem; }
+.fy-upcoming ul svg { flex: none; width: 1.05rem; height: 1.05rem; }
+.fy-upcoming ol p { margin-top: .5rem; white-space: pre-line; }
+.fy-steps ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem clamp(1.5rem, 2.5vw, 2.5rem); counter-reset: step; }
+.fy-steps li { counter-increment: step; }
+.fy-steps li::before { content: counter(step); display: block; width: fit-content; margin: -.6rem 0 .3rem; padding-right: .15em; background: linear-gradient(160deg, var(--flame), var(--red)); background-clip: text; -webkit-background-clip: text; color: transparent; font: var(--title); font-size: 4.5rem; }
+.fy-steps li p { margin-top: .35rem; color: var(--muted); }
+.fy-steps .he-btn { margin-top: .6rem; }
+
+/* Học phí */
+.fy-fees { padding: var(--gap) var(--edge); }
+.fy-fees-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.fy-fees-main { padding: clamp(1.6rem, 3vw, 2.5rem); border-radius: var(--card); background: linear-gradient(130deg, #d62d05, #ee4a12); color: #fff; }
+.fy-fees-main > strong { display: block; font: var(--title); font-size: clamp(2.9rem, 5vw, 4.2rem); white-space: nowrap; }
+.fy-fees-main ul { display: grid; gap: .9rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .35); }
+.fy-fees-main li, .fy-fees-rule { display: flex; gap: .8rem; line-height: 1.45; }
+.fy-fees-main li svg { flex: none; width: 1.4rem; height: 1.4rem; margin-top: .1rem; color: var(--gold); }
+.fy-plans { border-top: 1px solid var(--line); }
+.fy-plans li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.fy-plans p { color: var(--muted); line-height: 1.45; }
+.fy-plans b { display: block; color: var(--ink); font-size: 1.2rem; }
+.fy-plans strong { font: var(--title); font-size: 1.9rem; white-space: nowrap; }
+.fy-fees-rule { margin-top: 1.1rem; color: var(--muted); }
+.fy-fees-rule svg { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .2rem; }
+
+/* Hoạt động: các tấm ảnh cắt chéo tràn hai mép, tấm đang mở rộng hơn */
+.fy-stories { padding: var(--gap) 0 clamp(2.5rem, 5vw, 4.5rem); background: var(--peach); }
+.fy-stories .fy-head { margin-inline: var(--edge); }
+.fy .fy-stories h2 { font-size: clamp(2.7rem, 6.3vw, 6.25rem); line-height: 1.1; }
+.fy-stories > ul { --cut: 7rem; display: flex; height: clamp(30rem, 42vw, 42rem); overflow: auto hidden; }
+.fy-stories li { position: relative; flex: 1 0 17rem; min-width: 0; overflow: hidden; clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); transition: flex-grow .5s cubic-bezier(.2, .7, .2, 1); }
+.fy-stories li + li { margin-left: calc(.6rem - var(--cut)); }
+.fy-stories li:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+.fy-stories li:last-child { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+.fy-stories li:only-child { clip-path: none; }
+.fy-stories li.is-open { flex-grow: 5; }
+.fy-stories li > button:first-child { position: absolute; inset: 0; width: 100%; background: var(--line); }
+.fy-stories .is-open > button:first-child { cursor: zoom-in; }
+.fy-stories li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fy-in .35s; }
+.fy-stories li > button:first-child::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgb(30 16 10 / .84) 88%); transition: opacity .3s; }
+.fy-stories li:not(.is-open) > button:first-child:hover::after { opacity: .75; }
+.fy-stories .is-open > button:first-child::after { display: none; }
+.fy-stories li > div { color: #fff; position: absolute; inset: auto 0 0; padding: 0 calc(var(--cut) + .5rem) 2rem 2.5rem; pointer-events: none; }
+.fy-stories li:first-child > div { padding-left: var(--edge); }
+.fy-stories li:last-child > div { padding-right: 1.5rem; }
+.fy-stories li small { color: var(--gold); }
+.fy-stories small { color: var(--red); font-size: 1.05rem; font-weight: 600; }
+.fy .fy-stories h3 { font: var(--title); font-size: 1.75rem; text-wrap: balance; }
+.fy .fy-stories li > button:first-child:focus-visible { outline-color: #fff; outline-offset: -8px; }
+.fy .fy-stories li:has(> button:first-child:focus-visible) h3 { text-decoration: underline; text-underline-offset: .2em; }
+.fy-stories-bar { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 1.25rem 3rem; margin: 1.75rem var(--edge) 0; }
+.fy-stories-bar > div:first-child { animation: fy-in .4s; }
+.fy .fy-stories-bar h3 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
+.fy-stories-bar > div:first-child p { max-width: 40rem; margin-top: .35rem; color: var(--muted); }
+.fy-stories-bar .he-btn { margin-top: .9rem; }
+.fy-stories-bar > div + div { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.fy-stories-bar > div + div p { flex: 1; min-width: 0; line-height: 1.4; }
+.fy-stories-bar :is(span, div + div p) { color: var(--muted); }
+.fy-stories-bar span { margin: 0 .5rem; white-space: nowrap; }
+.fy-stories-bar > div + div button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgb(120 52 20 / .18); transition: background-color .15s, color .15s; }
+.fy-stories-bar > div + div button:hover { background: var(--red); color: #fff; }
+
+/* Ảnh, liên hệ, chân trang */
+.fy-gallery { padding: var(--gap) var(--edge); }
+.fy-contact { position: relative; overflow: hidden; padding: var(--gap) var(--edge) calc(var(--gap) + 2rem); background: #fff7f1; }
+.fy-contact::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(rgb(214 45 5 / .05) 1px, transparent 1px) 0 0 / 100% 3.25rem, linear-gradient(90deg, rgb(214 45 5 / .05) 1px, transparent 1px) 0 0 / 3.25rem 100%; pointer-events: none; }
+.fy-contact::after { content: ''; position: absolute; z-index: 0; top: 44%; right: 11%; width: 26rem; height: 26rem; border: 2px solid rgb(214 45 5 / .09); border-radius: 50%; transform: translateY(-50%); pointer-events: none; }
+
+/* Thẻ chính: chữ bên trái, hai ảnh nghiêng bên phải, thanh số điện thoại vắt qua mép dưới */
+.fy-join { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: center; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(2.25rem, 3.5vw, 3.25rem) clamp(2rem, 3.5vw, 3.25rem); padding-left: clamp(2.75rem, 4vw, 4rem); overflow: hidden; border-radius: 1.75rem; background: #fff; box-shadow: 0 40px 80px -42px rgb(94 32 10 / .4); }
+.fy-join::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: .55rem; background: linear-gradient(var(--flame), var(--red)); }
+.fy-join::after { content: ''; position: absolute; left: 1rem; bottom: 1.1rem; width: 1.2rem; height: 3.1rem; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2720%27%20height%3D%2752%27%20viewBox%3D%270%200%2020%2052%27%20fill%3D%27none%27%20stroke%3D%27%23d62d05%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%204l8%208-8%208%27%2F%3E%3Cpath%20d%3D%27M4%2020l8%208-8%208%27%2F%3E%3Cpath%20d%3D%27M4%2036l8%208-8%208%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; opacity: .55; pointer-events: none; }
+
+.fy-join-text { position: relative; isolation: isolate; align-self: center; }
+.fy-wm { position: absolute; left: -.2rem; bottom: -2.6rem; z-index: -1; color: rgb(214 45 5 / .07); font: var(--title); font-size: clamp(3.5rem, 7.5vw, 6.5rem); line-height: .85; white-space: nowrap; pointer-events: none; }
+.fy-join-badge { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .3rem 1rem .3rem .8rem; border-radius: 99px; background: #ffe9df; color: #b92704; font-size: .95rem; font-weight: 700; text-transform: uppercase; }
+.fy-join-badge svg { width: 1.1rem; height: 1.1rem; color: var(--flame); fill: var(--gold); }
+.fy .fy-contact h2 { font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1.1; }
+.fy .fy-contact h2 em { color: var(--red); font-style: normal; }
+.fy-join-text > p { max-width: 30rem; margin: 1rem 0 1.9rem; color: var(--muted); font-size: 1.15rem; }
+.fy-join-text .fy-tools + .fy-tools { margin-top: 1rem; }
+.fy-contact .fy-btn-glass { background: #fff; box-shadow: inset 0 0 0 1.5px #e7cfc4; color: var(--ink); }
+.fy-contact .fy-btn-glass:hover { box-shadow: inset 0 0 0 2px var(--red); color: var(--red); }
+
+.fy-join-photos { position: relative; min-height: clamp(19rem, 28vw, 25rem); }
+.fy-join-photos img { position: absolute; aspect-ratio: 4 / 3; width: auto; border: 7px solid #fff; border-radius: 14px; box-shadow: 0 24px 46px -20px rgb(60 24 8 / .55); object-fit: cover; }
+.fy-join-photos img:first-child { height: 66%; top: 1%; left: 2%; transform: rotate(-5deg); z-index: 1; }
+.fy-join-photos img:last-child { height: 82%; right: 1%; bottom: 1%; transform: rotate(4deg); z-index: 2; }
+.fy-join-photos img:only-child { transform: rotate(-2deg); }
+
+.fy-calls { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(94%, 60rem); margin: -3.5rem auto 0; padding: .5rem; border: 1px solid #f3dccf; border-radius: 1.3rem; background: #fff; box-shadow: 0 26px 52px -26px rgb(94 32 10 / .45); }
+.fy-calls li { position: relative; }
+.fy-calls li + li::before { content: ''; position: absolute; inset: .85rem auto .85rem 0; width: 1px; background: var(--line); }
+.fy-calls a { display: flex; align-items: center; gap: .7rem; height: 100%; padding: .8rem .9rem; border-radius: .9rem; transition: background-color .15s; }
+.fy-calls a:hover { background: var(--peach); }
+.fy-calls .fy-ic { display: grid; flex: none; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fdebe5; color: var(--red); }
+.fy-calls .fy-ic svg { width: 1.15rem; height: 1.15rem; }
+.fy-calls .fy-ci { min-width: 0; line-height: 1.25; }
+.fy-calls .fy-ci > span { display: block; color: var(--muted); font-size: .88rem; text-wrap: pretty; }
+.fy-calls .fy-ci strong { display: block; margin-top: .1rem; color: var(--ink); font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+.fy-calls li:first-child .fy-ic { background: var(--red) var(--fire); color: #fff; }
+.fy .fy-calls a:focus-visible { outline-offset: -4px; }
+
+/* Chân trang: chữ FYFA lớn chìm ở đáy */
+
+/* Khung nổi */
+.fy-panel { width: min(100vw - 2rem, 68rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: var(--card); background: #fff; color: var(--ink); color-scheme: light; }
+.fy-panel::backdrop { background: rgb(74 52 42 / .5); }
+.fy-panel[open] { animation: fy-in .2s; }
+.fy-panel-body { position: relative; display: flex; flex-direction: column; max-height: calc(100dvh - 2rem); }
+.fy-close { position: absolute; top: .75rem; right: .75rem; z-index: 3; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; box-shadow: 0 2px 12px rgb(60 30 15 / .28); color: var(--ink); }
+.fy-close:hover { background: var(--red); color: #fff; }
+.fy-pitch { width: min(100vw - 2rem, 74rem); }
+.fy-pitch .fy-panel-body { flex-direction: row; height: min(50rem, calc(100dvh - 2rem)); }
+.fy-pitch-photo { position: relative; flex: 0 0 41%; overflow: hidden; background: var(--line); color: #fff; }
+.fy-pitch-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fy-pitch-photo .he-corner { right: auto; left: .75rem; }
+.fy-pitch-name { position: absolute; inset: auto 0 0; padding: 6rem 1.75rem 1.5rem; background: linear-gradient(transparent, rgb(40 20 12 / .62) 48%, rgb(40 20 12 / .78)); }
+.fy-pitch-name > b { padding: .1rem .75rem; border-radius: 99px; background: var(--red); font-size: 1rem; }
+.fy .fy-pitch h2 { margin: .5rem 0 .4rem; font-size: clamp(2.2rem, 3.4vw, 3rem); line-height: 1.12; }
+.fy-pitch-name > p { display: flex; gap: .5rem; line-height: 1.45; }
+.fy-pitch-name > p svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .22rem; color: #ff8a63; }
+.fy-pitch-name > small { display: block; margin-top: .6rem; color: #c9cbd1; font-size: .95rem; }
+.fy-thumbs { display: flex; gap: .5rem; margin-top: 1rem; padding: 3px; overflow-x: auto; }
+.fy-thumbs button { flex: none; width: 4.75rem; height: 3.4rem; overflow: hidden; border-radius: 8px; opacity: .7; }
+.fy-thumbs button[aria-current], .fy-thumbs button:hover { opacity: 1; }
+.fy-thumbs button[aria-current] { box-shadow: 0 0 0 3px var(--flame); }
+.fy-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.fy-pitch-info { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.fy-pitch-scroll { flex: 1; min-height: 0; padding: 1.6rem 2rem; overflow-y: auto; overscroll-behavior: contain; }
+.fy-facts { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 2.25rem; margin-right: 3rem; }
+.fy-facts li { display: flex; align-items: center; gap: .5rem; padding: .25rem .9rem; border-radius: 99px; background: var(--mist); font-weight: 600; }
+.fy-facts svg { width: 1.1rem; height: 1.1rem; color: var(--red); }
+.fy-pitch .fy-tools { margin-top: .9rem; }
+.fy-pitch h3 { margin: 1.5rem 0 .6rem; font-size: 1.2rem; }
+.fy-avatar { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; overflow: hidden; border-radius: 50%; background: #ffe1d4; color: #a82203; font-size: .95rem; font-weight: 700; object-fit: cover; }
+.fy-person { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+.fy-person .fy-avatar { width: 3.75rem; height: 3.75rem; font-size: 1.2rem; }
+.fy-person .fy-avatar.is-empty { background: #e6e7ea; color: #7c7e87; }
+.fy-person .fy-avatar svg { width: 55%; height: 55%; }
+.fy-person p { flex: 1; min-width: 0; color: var(--muted); line-height: 1.4; }
+.fy-person strong { display: block; color: var(--ink); font-size: 1.15rem; overflow-wrap: anywhere; }
+.fy-manager { padding: 1rem 1.1rem; border: 1px solid #f6c9ba; border-radius: 14px; background: #fff5f1; }
+.fy-manager .fy-avatar { width: 4.75rem; height: 4.75rem; font-size: 1.5rem; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--flame); }
+.fy-manager .fy-avatar.is-empty { box-shadow: none; }
+.fy-manager .fy-person { gap: 1.2rem; }
+.fy-manager p { font-size: 1.15rem; }
+.fy-manager strong { font-size: 1.35rem; }
+.fy-manager a { display: grid; flex: none; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: var(--red) var(--fire); color: #fff; }
+.fy-manager a:hover { filter: brightness(.88); }
+.fy-manager a svg { width: 1.3rem; height: 1.3rem; }
+.fy-sessions, .fy-coaches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+.fy-sessions li { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 14px; }
+.fy-sessions li > svg { flex: none; width: 2.75rem; height: 2.75rem; margin-right: .25rem; padding: .75rem; border-radius: 10px; background: #fdebe5; color: var(--red); }
+.fy-sessions p { flex: 1; color: var(--muted); line-height: 1.3; }
+.fy-sessions b { display: block; color: var(--ink); font: var(--title); font-size: 1.5rem; white-space: nowrap; }
+.fy-coaches .fy-person { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 14px; }
+.fy-coaches .fy-person:only-child { grid-column: 1 / -1; }
+.fy-map { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--mist); }
+.fy-map iframe { display: block; width: 100%; height: 13rem; border: 0; }
+.fy-map a { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.1rem; background: #fff; font-weight: 700; }
+.fy-map a:hover { color: var(--red); }
+.fy .fy-map a:focus-visible { outline-offset: -4px; }
+.fy-map svg { width: 1.15rem; height: 1.15rem; color: var(--red); }
+.fy-pitch-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: 1rem 2rem; border-top: 1px solid var(--line); background: #fff; }
+.fy-pitch-bar p { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.fy-class { width: min(100vw - 2rem, 44rem); }
+.fy-class .fy-panel-body { overflow-y: auto; }
+.fy-class img { width: 100%; height: min(22rem, 40dvh); object-fit: cover; }
+.fy-class .fy-panel-body > div { display: grid; justify-items: start; gap: .6rem; padding: 1.75rem 2rem 2rem; }
+.fy-class h2 { font-size: 2.4rem; }
+.fy-class p { white-space: pre-line; }
+.fy-class .fy-btn { margin-top: .75rem; }
+.fy-viewer.fy-viewer { width: min(100vw - 1rem, 80rem); height: auto; }
+.fy-viewer img, .fy-viewer video { display: block; width: 100%; height: auto; max-height: calc(100dvh - 7rem); object-fit: contain; }
+.fy-viewer iframe { display: block; width: 100%; height: min(calc(100dvh - 7rem), 45rem); border: 0; }
+.fy-viewer iframe.is-tall { width: min(100%, 26rem); margin: 0 auto; }
+.fy-viewer-bar { display: flex; align-items: center; gap: .5rem; min-height: 4rem; padding: .5rem 1rem .5rem 1.5rem; }
+.fy-viewer-bar p { flex: 1; min-width: 0; line-height: 1.35; }
+.fy-viewer-bar span { font-weight: 700; white-space: nowrap; }
+.fy-arrow { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--red); color: #fff; }
+.fy-arrow:hover { background: var(--red-deep); }
+.fy-finder { width: min(100vw - 2rem, 80rem); }
+.fy-finder .fy-panel-body { height: calc(100dvh - 2rem); }
+
+@media (max-width: 1280px) {
+  .fy-header { gap: 1.25rem; }
+  .fy-logo { margin-right: auto; }
+  .fy-menu { display: grid; }
+  .fy-header nav { position: absolute; inset: 100% 0 auto; display: grid; margin: 0; max-height: calc(100dvh - var(--top)); padding: .5rem var(--edge) 1.25rem; overflow-y: auto; background: #fff; box-shadow: var(--float); visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+  .fy-header nav.is-open { visibility: visible; opacity: 1; }
+  .fy-header nav a, .fy-header nav .fy-nav-more { display: flex; min-height: 3.1rem; padding: 0; border-bottom: 1px solid var(--line); font-size: 1.15rem; }
+  .fy-header nav .fy-nav-account { display: none; }
+}
+@media (max-width: 999px) {
+  .fy-join { grid-template-columns: minmax(0, 1fr); }
+  .fy-wm { display: none; }
+  .fy-join-photos { min-height: 17rem; }
+  .fy-calls { grid-template-columns: 1fr 1fr; width: auto; margin: -2.5rem var(--edge) 0; }
+  .fy-calls li + li::before { display: none; }
+  .fy-calls li:nth-child(2) { box-shadow: inset 1px 0 0 var(--line); }
+  .fy-calls li:nth-child(3) { box-shadow: inset 0 1px 0 var(--line); }
+  .fy-calls li:nth-child(4) { box-shadow: inset 1px 0 0 var(--line), inset 0 1px 0 var(--line); }
+  .fy-fees-body { grid-template-columns: minmax(0, 1fr); }
+  .fy-about, .fy-upcoming, .fy-steps { grid-template-columns: minmax(0, 1fr); }
+  .fy-ages { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+@media (max-width: 1100px) {
+  .fy-hero .fy-covers { left: 40%; -webkit-mask: linear-gradient(90deg, transparent, rgb(0 0 0 / .3) 5rem, #000 11rem); mask: linear-gradient(90deg, transparent, rgb(0 0 0 / .3) 5rem, #000 11rem); }
+  .fy-hero-text > p:not(.fy-badge) { max-width: 24rem; }
+}
+@media (max-width: 760px) {
+  .fy { --head: 4rem; --top: 4rem; font-size: 1.0625rem; }
+  .fy.is-admin { --top: 7.25rem; }
+  .fy-header { gap: .75rem; }
+  .fy-logo .brand { font-size: .92rem; }
+  .fy-hero, .is-admin .fy-hero { min-height: 0; padding: 18.5rem var(--edge) 1.25rem; }
+  .fy-hero .fy-covers { inset: 0 0 auto; height: 19.5rem; -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); }
+  .fy-hero .fy-dots { top: .5rem; right: .5rem; bottom: auto; }
+  .fy-hero-text { width: auto; padding: 0 0 2rem; }
+  .fy-badge { font-size: .85rem; }
+  .fy h1 { font-size: clamp(2rem, 11vw, 4.4rem); }
+  .fy-hero-text > p:not(.fy-badge) { margin-bottom: 1.4rem; font-size: 1.1rem; }
+  .fy-strip ul { grid-template-columns: 1fr 1fr; gap: 1.1rem 0; padding: 1.1rem 0; }
+  .fy-strip li { padding: 0 .4rem; font-size: 1rem; }
+  .fy-strip strong { font-size: 1.4rem; }
+  .fy-strip li:nth-child(3) { border-left: 0; }
+  .fy-header-account, .fy-header-join { display: none; }
+  .fy-header nav .fy-nav-account { display: flex; color: var(--red); }
+  .fy-stories > ul { --cut: 1.75rem; flex-direction: column; height: auto; overflow: visible; }
+  .fy-stories li, .fy-stories li.is-open { flex: none; height: 8.5rem; clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%); transition: height .4s cubic-bezier(.2, .7, .2, 1); }
+  .fy-stories li.is-open { height: 21rem; }
+  .fy-stories li:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .fy-stories li:last-child { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .fy-stories li + li { margin: calc(.4rem - var(--cut)) 0 0; }
+  .fy-stories li > div, .fy-stories li:last-child > div { padding: 0 var(--edge) 2.1rem; }
+  .fy-stories li:last-child > div { padding-bottom: 1.25rem; }
+  .fy-stories li > button:first-child::after { background: linear-gradient(rgb(30 16 10 / .25), rgb(30 16 10 / .78) 80%); }
+  .fy .fy-stories li h3 { font-size: 1.55rem; }
+  .fy-stories-bar { grid-template-columns: minmax(0, 1fr); }
+  .fy-pitch .fy-panel-body { display: block; height: auto; max-height: calc(100dvh - 2rem); overflow-y: auto; }
+  .fy-pitch .fy-close { position: sticky; float: right; margin: .75rem .75rem -3.5rem 0; }
+  .fy-pitch-photo { height: 21rem; }
+  .fy-pitch-name { padding: 5rem 1.25rem 1.1rem; }
+  .fy-pitch-scroll { padding: 1.1rem 1.25rem 1.5rem; overflow: visible; }
+  .fy-facts { margin-right: 0; }
+  .fy-pitch-bar { position: sticky; bottom: 0; padding: .8rem 1.25rem; }
+  .fy-pitch-bar .fy-btn { flex: 1 1 100%; padding: 0 .75rem; }
+  .fy-manager { padding: .9rem; }
+  .fy-manager .fy-person { gap: .9rem; }
+  .fy-manager .fy-avatar { width: 4rem; height: 4rem; }
+  .fy-join { grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(2rem, 4vw, 2.5rem); }
+  .fy-join-text .fy-btn { flex: 1 1 auto; }
+  .fy-wm { display: none; }
+  .fy-join-photos { min-height: 15rem; }
+  .fy-calls { grid-template-columns: 1fr 1fr; width: auto; margin: -2.5rem var(--edge) 0; }
+  .fy-calls li + li::before { display: none; }
+  .fy-calls li:nth-child(2) { box-shadow: inset 1px 0 0 var(--line); }
+  .fy-calls li:nth-child(3) { box-shadow: inset 0 1px 0 var(--line); }
+  .fy-calls li:nth-child(4) { box-shadow: inset 1px 0 0 var(--line), inset 0 1px 0 var(--line); }
+  .fy-about-steps { gap: .6rem; height: 19rem; }
+  .fy-about-steps li { border-radius: .8rem; }
+  .fy-about-steps strong { padding: 3rem .65rem .65rem; font-size: 1.15rem; }
+  .fy-search input { flex: 1; }
+  .fy-ages { padding: 1.25rem; }
+  .fy-ages > div button { padding: 0 .8rem; }
+  .fy-classes > ul { gap: 1rem; }
+  .fy-plans strong { font-size: 1.5rem; }
+  .fy-upcoming ol > li { grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem; }
+  .fy-upcoming ol > li > .he-btn { grid-column: 2; }
+  .fy-upcoming time b { font-size: 2rem; }
+  .fy-steps li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: .75rem; justify-items: start; }
+  .fy-steps li::before { grid-row: span 3; }
+  .fy-steps li > * { grid-column: 2; }
+}
+@media (max-width: 460px) {
+  .fy-calls { grid-template-columns: minmax(0, 1fr); }
+  .fy-calls li { box-shadow: none; }
+  .fy-calls li + li { border-top: 1px solid var(--line); }
+  .fy-header-phone span { display: none; }
+  .fy-header-phone { justify-content: center; width: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.fy) { scroll-behavior: auto; }
+  .fy *, .fy-panel { animation: none !important; transition-duration: .01ms !important; }
+}
